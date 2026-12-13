@@ -29,6 +29,7 @@ c.colors.webpage.darkmode.algorithm = "lightness-cielab"
 c.statusbar.show = "in-mode"
 c.tabs.show = "multiple" # change to "switching" if only show briefly
 c.content.javascript.clipboard = "access"
+c.scrolling.bar = 'never'
 
 # ==========================================
 # Password Managers (Bitwarden & Google)
@@ -40,6 +41,10 @@ c.content.javascript.clipboard = "access"
 # Fast Practical Keybindings
 # ==========================================
 # Quick navigation & tab management
+config.bind(',u', 'spawn --userscript qute-bitwarden --dmenu-invocation "wofi --dmenu" --username-only')
+config.bind(',p', 'spawn --userscript qute-bitwarden --dmenu-invocation "wofi --dmenu"')
+config.bind('j', 'jseval -q (document.querySelector("#viewerContainer") || window).scrollBy(0, 120)')
+config.bind('k', 'jseval -q (document.querySelector("#viewerContainer") || window).scrollBy(0, -120)')
 config.bind("x", "tab-close")
 config.bind("X", "undo")
 config.bind("J", "back")

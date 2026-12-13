@@ -35,6 +35,8 @@ alias neofetch="fastfetch"
 alias yayf="yay -Slq | fzf --multi --preview 'yay -Si {1}' | xargs -ro yay -S"
 alias yayd="yay -Qq | fzf --multi --preview 'yay -Qi {1}' | xargs -ro yay -Rns"
 alias liu-connect='sudo openfortivpn remote.edu.liu.se --cookie="$(openfortivpn-webview remote.edu.liu.se)"'
+alias liu-remote='sshfs sebli939@ssh.edu.liu.se:/home/sebli939 ~/LIU/Remote'
+alias liu_umount='umount ~/LIU/Remote'
 
 eval "$(fzf --zsh)"
 

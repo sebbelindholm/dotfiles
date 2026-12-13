@@ -5,6 +5,7 @@ vim.o.signcolumn = "yes"
 vim.o.termguicolors = true
 vim.o.wrap = false
 vim.o.tabstop = 4
+vim.o.expandtab = true
 vim.o.swapfile = false
 vim.g.mapleader = " "
 vim.o.winborder = "rounded"
@@ -186,15 +187,15 @@ blink.setup({
 })
 
 vim.diagnostic.config({
-	virtual_text = true,
+	virtual_text = false, --true,
 	signs = true,
-	underline = true,
+	underline = false, --true,
 	update_in_insert = false,
 })
 
 local capabilities = blink.get_lsp_capabilities()
 
-local servers = { "lua_ls", "ts_ls", "pyright", "tinymist", "ada_ls" }
+local servers = { "lua_ls", "ts_ls", "pyright", "tinymist", "ada_ls", "clangd" }
 
 vim.lsp.config("*", { capabilities = capabilities })
 
