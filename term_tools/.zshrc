@@ -28,6 +28,24 @@ PATH=$HOME/.config/emacs/bin:$PATH
 PATH=$HOME/.cargo/bin:$PATH
 PATH=$HOME/.local/share/bob/nvim-bin:$PATH
 
+# Search, preview, and install Fedora packages (replaces yayf)
+dnff() {
+  local -a pkgs
+  pkgs=("${(@f)$(dnf repoquery -C --qf "%{name}" 2>/dev/null | sort -u | fzf --multi --preview 'dnf info -C {}' --preview-window=right:60%:wrap)}")
+  if (( ${#pkgs} )); then
+    sudo dnf install "${pkgs[@]}"
+  fi
+}
+
+# Search, preview, and remove installed Fedora packages (replaces yayd)
+dnfd() {
+  local -a pkgs
+  pkgs=("${(@f)$(rpm -qa --qf "%{NAME}\n" | sort -u | fzf --multi --preview 'rpm -qi {}' --preview-window=right:60%:wrap)}")
+  if (( ${#pkgs} )); then
+    sudo dnf remove "${pkgs[@]}"
+  fi
+}
+
 alias cl="clear"
 alias cat="bat"
 alias cleanup="sudo pacman Qdtq | sudo pacman -Rns -"
@@ -75,3 +93,6 @@ export BAT_THEME=DarkNeon
 autoload -Uz compinit
 compinit
 # End of lines added by compinstall
+
+# opencode
+export PATH=/home/sebastian/.opencode/bin:$PATH
